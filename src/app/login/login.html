@@ -1,0 +1,32 @@
+<h1>Log in</h1>
+
+<form #loginForm="ngForm" (ngSubmit)="submit()">
+  <label for="email">Email</label>
+  <input
+    id="email"
+    name="email"
+    type="email"
+    autocomplete="username"
+    [(ngModel)]="email"
+    required
+    email
+  />
+
+  <label for="password">Password</label>
+  <input
+    id="password"
+    name="password"
+    type="password"
+    autocomplete="current-password"
+    [(ngModel)]="password"
+    required
+  />
+
+  <button type="submit" [disabled]="loginForm.invalid || submitting">
+    Log in
+  </button>
+
+  @if (errorMessage) {
+    <p role="alert">{{ errorMessage }}</p>
+  }
+</form>
