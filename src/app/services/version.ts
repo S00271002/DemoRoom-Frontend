@@ -20,6 +20,10 @@ export class VersionService {
         return this.http.get<Version[]>(`${this.baseUrl}/${demoId}/versions`);
     }
 
+    getAudioUrl(demoId: string, versionNumber: number): string {
+        return `${this.baseUrl}/${demoId}/versions/${versionNumber}/audio`;
+    }
+
     addVersion(demoId: string, audio: File, changeNote: string) {
         const formData = new FormData();
         formData.append('audio', audio);

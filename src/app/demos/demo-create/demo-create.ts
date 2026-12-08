@@ -31,6 +31,45 @@ export class DemoCreate {
   createMessage = signal<string | null>(null);
   selectedFile: File | null = null;
 
+  bandForm = new FormGroup({
+  name: new FormControl('', {
+    nonNullable: true,
+    validators: [Validators.required, Validators.maxLength(200)],
+  }),
+});
+
+creatingBand = signal(false);
+bandMessage = signal<string | null>(null);
+
+onCreateBand() {
+  const name = this.bandForm.controls.name.value.trim();
+
+  if (this.bandForm.invalid || !name || this.creatingBand()) {
+    return;
+  }
+
+  this.creatingBand.set(true);
+  this.bandMessage.set(null);
+
+  this.bandService.createBand(name).subscribe({
+    next: (band) => {
+      this.bands.update((bands) => [...bands, band]);
+      this.createForm.controls.bandId.setValue(band._id);
+      this.bandForm.reset();
+      this.bandMessage.set(`Created ${band.name}.`);
+      this.creatingBand.set(false);
+    },
+    error: (error) => {
+      this.bandMessage.set(
+        error.status === 401
+          ? 'Log in to create a band.'
+          : 'Could not create the band. Please try again.',
+      );
+      this.creatingBand.set(false);
+    },
+  });
+}
+
   onFileSelected(event: Event) { //dropdown to select band
     const input = event.target as HTMLInputElement;
     if (input.files && input.files.length > 0) {

@@ -23,7 +23,7 @@ export class BandService {
         return this.http.delete(`${this.baseUrl}/${id}`);
       }
     
-     createBand(id: string, band: FormData) {
-      return this.http.post<{ band: Band }>(this.baseUrl, band);
-      }
+     createBand(name: string) {
+        return this.http.post<Band>(this.baseUrl, { name });
+    }
 }

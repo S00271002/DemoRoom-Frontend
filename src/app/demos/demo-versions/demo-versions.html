@@ -31,6 +31,12 @@
       <section class="card version-card">
         <h3>Version {{ version.versionNumber }}</h3>
         <p>{{ version.changeNote }}</p>
+        <audio
+          controls
+          preload="none"
+          [src]="versionService.getAudioUrl(demoId(), version.versionNumber)"
+          [attr.aria-label]="'Recording for version ' + version.versionNumber"
+        ></audio>
         <app-comment-list [demoId]="demoId()" [versionNumber]="version.versionNumber" />
       </section>
     } @empty {

@@ -1,4 +1,9 @@
-import { Service } from '@angular/core';
+import type { HttpInterceptorFn } from '@angular/common/http';
 
-@Service()
-export class ApiCredentials {}
+export const apiCredentialsInterceptor: HttpInterceptorFn = (request, next) => {
+  if (request.url.startsWith('http://localhost:3000/api/')) {
+    return next(request.clone({ withCredentials: true }));
+  }
+
+  return next(request);
+};

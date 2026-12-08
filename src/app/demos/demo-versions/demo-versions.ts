@@ -10,7 +10,8 @@ import type { Version } from '../../models/version';
   templateUrl: './demo-versions.html',
 })
 export class DemoVersions {
-  private versionService = inject(VersionService);
+  
+  protected readonly versionService = inject(VersionService);
 
   versions = signal<Version[]>([]);
   loading = signal(true);
