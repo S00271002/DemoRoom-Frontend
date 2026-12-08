@@ -1,10 +1,23 @@
 <mat-toolbar>
   <a routerLink="/" class="home-link">DemoRoom</a>
-  <a routerLink="/login">Log in</a>
+
+  @if (currentUser(); as account) {
+    <span>Signed in as {{ account.username }}</span>
+    <button type="button" (click)="logOut()" [disabled]="loggingOut()">
+      {{ loggingOut() ? 'Logging out…' : 'Log out' }}
+    </button>
+  } @else if (!checkingSession()) {
+    <a routerLink="/login">Log in</a>
+  }
+
   <label class="theme-toggle">
     <input type="checkbox" [checked]="darkMode()" (change)="toggleDarkMode()" />
     Dark mode
   </label>
 </mat-toolbar>
+
+@if (authMessage()) {
+  <p role="alert">{{ authMessage() }}</p>
+}
 
 <router-outlet />
