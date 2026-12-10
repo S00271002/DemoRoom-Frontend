@@ -34,7 +34,7 @@ export class DemoCreate {
   bandForm = new FormGroup({
   name: new FormControl('', {
     nonNullable: true,
-    validators: [Validators.required, Validators.maxLength(200)],
+    validators: [Validators.required, Validators.maxLength(60)],
   }),
 });
 
@@ -99,7 +99,7 @@ onCreateBand() {
       return;
     }
 
-    if (!this.selectedFile) {
+    if (!this.selectedFile || this.selectedFile.type !== 'audio/mpeg') {
       this.createMessage.set('Please select an MP3 file.');
       return;
     }

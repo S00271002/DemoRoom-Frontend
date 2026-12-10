@@ -3,10 +3,8 @@
 
   @if (currentUser(); as account) {
     <span>Signed in as {{ account.username }}</span>
-    <button type="button" (click)="logOut()" [disabled]="loggingOut()">
-      {{ loggingOut() ? 'Logging out…' : 'Log out' }}
-    </button>
-  } @else if (!checkingSession()) {
+    <button type="button" (click)="logOut()">Log out</button>
+  } @else {
     <a routerLink="/login">Log in</a>
   }
 
@@ -15,9 +13,5 @@
     Dark mode
   </label>
 </mat-toolbar>
-
-@if (authMessage()) {
-  <p role="alert">{{ authMessage() }}</p>
-}
 
 <router-outlet />

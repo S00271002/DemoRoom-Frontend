@@ -3,7 +3,7 @@
 
 <form [formGroup]="bandForm" (ngSubmit)="onCreateBand()">
   <label for="band-name">New band name</label>
-  <input id="band-name" type="text" formControlName="name" maxlength="200" />
+  <input id="band-name" type="text" formControlName="name" maxlength="60" />
   <button
     type="submit"
     [disabled]="bandForm.invalid || !bandForm.controls.name.value.trim() || creatingBand()"
