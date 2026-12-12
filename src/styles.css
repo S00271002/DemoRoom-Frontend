@@ -1,27 +1,29 @@
+/* Shared colours for both themes. Components use the same variable names. */
 :root {
-  --background: #f3f6fb;
-  --text: #1c293b;
-  --surface: white;
-  --border: #d5dfed;
-  --field-border: #a8b7cd;
-  --link: #174b9c;
-  --action: #174b9c;
-  --action-hover: #103b7d;
-  --danger: #9e2525;
-  --toolbar: #172d4d;
+  --background: #f7f3ec;
+  --surface: #fffcf6;
+  --text: #27231f;
+  --muted: #62594f;
+  --border: #ded4c5;
+  --field-border: #8d7e6c;
+  --action: #e6a14c;
+  --action-hover: #f6b765;
+  --action-text: #23170d;
+  --link: #814612;
+  --danger: #a52c30;
+  --page-width: 70rem;
 }
 
 :root[data-theme="dark"] {
-  --background: #101722;
-  --text: #e7edf7;
-  --surface: #1b2636;
-  --border: #36465c;
-  --field-border: #63758e;
-  --link: #9bc4ff;
-  --action: #24589f;
-  --action-hover: #2e69b8;
-  --danger: #ffb4b4;
-  --toolbar: #0c1320;
+  --background: #181715;
+  --surface: #24211e;
+  --text: #f4ede3;
+  --muted: #c4b8a9;
+  --border: #474039;
+  --field-border: #827569;
+  --link: #f6b765;
+  --danger: #ffaaa7;
+  color-scheme: dark;
 }
 
 :root[data-theme="dark"] body {
@@ -29,43 +31,55 @@
 }
 
 body {
+  margin: 0;
   background: var(--background);
   color: var(--text);
-  font: 1rem/1.5 Roboto, system-ui, sans-serif;
+  font: 1rem/1.55 Roboto, system-ui, sans-serif;
 }
 
 router-outlet + * {
   display: block;
-  max-width: 48rem;
-  margin: 1.75rem auto;
-  padding-inline: 1rem;
+  box-sizing: border-box;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: clamp(1.25rem, 5vw, 3.75rem) 1rem;
 }
 
-h2, h3, h4 {
-  line-height: 1.25;
+h1, h2, h3 {
+  margin: 0 0 0.75rem;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
 }
 
-h2 {
-  margin-top: 0;
+h1 {
+  font-size: clamp(2rem, 6vw, 3.75rem);
+  letter-spacing: -0.04em;
 }
 
 a {
   color: var(--link);
-  text-underline-offset: 0.18em;
+  text-underline-offset: 0.2em;
 }
 
-button {
+button:not([matButton]), .button-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  box-sizing: border-box;
   border: 1px solid transparent;
-  border-radius: 0.4rem;
-  padding: 0.55rem 0.9rem;
+  border-radius: 0.5rem;
+  padding: 0.55rem 1rem;
   background: var(--action);
-  color: white;
+  color: var(--action-text);
   font: inherit;
+  font-weight: 700;
+  text-decoration: none;
   cursor: pointer;
 }
 
-button:hover:not(:disabled) {
-  text-decoration: underline;
+button:not([matButton]):hover:not(:disabled), .button-link:hover {
+  background: var(--action-hover);
 }
 
 button:disabled {
@@ -73,20 +87,17 @@ button:disabled {
   cursor: default;
 }
 
-:where(a, button, input, select, textarea):focus-visible {
+:where(a, button, input, select, textarea, audio):focus-visible {
   outline: 2px solid var(--link);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
-form {
-  margin-top: 1rem;
-}
-
-form, .card {
-  padding: 1rem;
+.card, .form-panel {
+  padding: clamp(1rem, 3vw, 1.5rem);
   border: 1px solid var(--border);
-  border-radius: 0.65rem;
+  border-radius: 0.9rem;
   background: var(--surface);
+  min-width: 0;
 }
 
 label {
@@ -94,15 +105,15 @@ label {
   font-weight: 600;
 }
 
-input:not([type="checkbox"]), select, textarea {
+input:not([type="checkbox"]):not([matInput]), select, textarea:not([matInput]) {
   display: block;
   box-sizing: border-box;
   width: 100%;
-  margin: 0.3rem 0 1rem;
-  padding: 0.55rem 0.65rem;
+  margin: 0.35rem 0 1rem;
+  padding: 0.65rem;
   border: 1px solid var(--field-border);
-  border-radius: 0.4rem;
-  background: var(--surface);
+  border-radius: 0.45rem;
+  background: var(--background);
   color: inherit;
   font: inherit;
 }
@@ -112,10 +123,44 @@ textarea {
   resize: vertical;
 }
 
+mat-form-field {
+  display: block;
+  width: 100%;
+}
+
+.account-page {
+  max-width: 30rem;
+  margin: 0 auto;
+}
+
+.account-page form {
+  margin-top: 1.5rem;
+}
+
+.login-link {
+  text-decoration: none;
+}
+
 [role="status"]:empty {
   display: none;
 }
 
 [role="alert"] {
   color: var(--danger);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  text-decoration: none;
+}
+
+@media (max-width: 36rem) {
+  h1 {
+    font-size: 2.25rem;
+  }
 }

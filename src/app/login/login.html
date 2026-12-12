@@ -1,34 +1,41 @@
-<h1>Log in</h1>
+<main class="account-page">
+  <h1>Log in</h1>
 
-<form #loginForm="ngForm" (ngSubmit)="submit()">
-  <label for="email">Email</label>
-  <input
-    id="email"
-    name="email"
-    type="email"
-    autocomplete="username"
-    [(ngModel)]="email"
-    required
-    email
-  />
+  <form class="form-panel" #loginForm="ngForm" (ngSubmit)="submit()">
+    <mat-form-field appearance="outline">
+      <mat-label>Email</mat-label>
+      <input
+        matInput
+        id="email"
+        name="email"
+        type="email"
+        autocomplete="username"
+        [(ngModel)]="email"
+        required
+        email
+      />
+    </mat-form-field>
 
-  <label for="password">Password</label>
-  <input
-    id="password"
-    name="password"
-    type="password"
-    autocomplete="current-password"
-    [(ngModel)]="password"
-    required
-  />
+    <mat-form-field appearance="outline">
+      <mat-label>Password</mat-label>
+      <input
+        matInput
+        id="password"
+        name="password"
+        type="password"
+        autocomplete="current-password"
+        [(ngModel)]="password"
+        required
+      />
+    </mat-form-field>
 
-  <button type="submit" [disabled]="loginForm.invalid || submitting">
-    Log in
-  </button>
+    <button type="submit" [disabled]="loginForm.invalid || submitting">
+      Log in
+    </button>
 
-  @if (errorMessage) {
-    <p role="alert">{{ errorMessage }}</p>
-    
-  }
-</form>
-<p><a routerLink="/register">Create an account</a></p>
+    @if (errorMessage) {
+      <p role="alert">{{ errorMessage }}</p>
+    }
+  </form>
+  <p><a routerLink="/register">Create an account</a></p>
+</main>

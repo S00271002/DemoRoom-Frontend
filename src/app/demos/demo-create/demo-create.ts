@@ -1,3 +1,5 @@
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 import { Component } from '@angular/core';
 import { RouterLink, Router} from '@angular/router';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -7,7 +9,7 @@ import { inject } from '@angular/core';
 import { signal } from '@angular/core';
 
 @Component({
-  imports: [RouterLink, ReactiveFormsModule],
+  imports: [RouterLink, ReactiveFormsModule, MatFormFieldModule, MatInputModule],
   selector: 'app-demo-create',
   styleUrl: './demo-create.css',
   templateUrl: './demo-create.html',

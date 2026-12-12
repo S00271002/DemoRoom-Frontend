@@ -1,26 +1,35 @@
 <main>
-  <a [routerLink]="['/']">Back to demos</a>
+  <a routerLink="/" class="back-link">← Back to demos</a>
 
   @if (loading()) {
-    <p>Loading demos...</p>
+    <p role="status">Loading demo…</p>
   } @else if (errorMessage()) {
-    <p>{{ errorMessage() }}</p>
+    <p role="alert">{{ errorMessage() }}</p>
   } @else if (demo(); as selectedDemo) {
-    <h1>{{ selectedDemo.title }}</h1>
+    <header class="demo-header">
+      <h1>{{ selectedDemo.title }}</h1>
+      <p class="muted">{{ selectedDemo.description }}</p>
+    </header>
 
     <app-demo-versions [demoId]="selectedDemo._id">
-      <form [formGroup]="editForm" (ngSubmit)="saveDemo()">
-        <h2>Demo details</h2>
-        <label for="demo-title">Title</label>
-        <input id="demo-title" type="text" formControlName="title" />
-        <label for="demo-description">Description</label>
-        <textarea id="demo-description" formControlName="description"></textarea>
-        <button type="submit" [disabled]="saving()">Save changes</button>
-        <button type="button" (click)="deleteDemo()" [disabled]="saving()">Delete demo</button>
-        <p role="status">{{ saveMessage() }}</p>
-      </form>
+      @if (canEditDemo()) {
+        <details class="edit-panel">
+          <summary>Edit demo details</summary>
+          <form [formGroup]="editForm" (ngSubmit)="saveDemo()">
+            <label for="demo-title">Title</label>
+            <input id="demo-title" type="text" formControlName="title" />
+            <label for="demo-description">Description</label>
+            <textarea id="demo-description" formControlName="description"></textarea>
+            <div class="edit-actions">
+              <button type="submit" [disabled]="saving()">Save changes</button>
+              <button class="delete-button" type="button" (click)="deleteDemo()" [disabled]="saving()">
+                Delete demo
+              </button>
+            </div>
+            <p role="status">{{ saveMessage() }}</p>
+          </form>
+        </details>
+      }
     </app-demo-versions>
-  } @else {
-    <p>Demo not found.</p>
   }
 </main>

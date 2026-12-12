@@ -1,3 +1,5 @@
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -5,45 +7,54 @@ import { AuthService } from '../services/auth';
 
 @Component({
   selector: 'app-register',
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, MatFormFieldModule, MatInputModule],
   template: `
-    <main>
+    <main class="account-page">
       <h1>Create an account</h1>
 
-      <form #registerForm="ngForm" (ngSubmit)="submit()">
-        <label for="register-username">Username</label>
-        <input
-          id="register-username"
-          name="username"
-          autocomplete="nickname"
-          [(ngModel)]="username"
-          required
-          maxlength="100"
-        />
+      <form class="form-panel" #registerForm="ngForm" (ngSubmit)="submit()">
+        <mat-form-field appearance="outline">
+          <mat-label>Username</mat-label>
+          <input
+            matInput
+            id="register-username"
+            name="username"
+            autocomplete="nickname"
+            [(ngModel)]="username"
+            required
+            maxlength="100"
+          />
+        </mat-form-field>
 
-        <label for="register-email">Email</label>
-        <input
-          id="register-email"
-          name="email"
-          type="email"
-          autocomplete="username"
-          [(ngModel)]="email"
-          required
-          email
-        />
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input
+            matInput
+            id="register-email"
+            name="email"
+            type="email"
+            autocomplete="username"
+            [(ngModel)]="email"
+            required
+            email
+          />
+        </mat-form-field>
 
-        <label for="register-password">Password</label>
-        <input
-          id="register-password"
-          name="password"
-          type="password"
-          autocomplete="new-password"
-          aria-describedby="password-hint"
-          [(ngModel)]="password"
-          required
-          minlength="15"
-          maxlength="256"
-        />
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <input
+            matInput
+            id="register-password"
+            name="password"
+            type="password"
+            autocomplete="new-password"
+            aria-describedby="password-hint"
+            [(ngModel)]="password"
+            required
+            minlength="15"
+            maxlength="256"
+          />
+        </mat-form-field>
         <p id="password-hint">Use at least 15 characters.</p>
 
         <button
@@ -58,7 +69,7 @@ import { AuthService } from '../services/auth';
         }
       </form>
 
-      <a routerLink="/login">Back to login</a>
+      <a routerLink="/login" class="login-link">Back to login</a>
     </main>
   `,
 })

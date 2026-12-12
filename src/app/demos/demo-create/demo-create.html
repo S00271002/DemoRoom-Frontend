@@ -1,34 +1,46 @@
-<button [routerLink]="['/']">Back to List</button>
+<main>
+  <a routerLink="/" class="back-link">← Back to demos</a>
+  <h1>Create a demo</h1>
 
+  <div class="create-layout">
+    <form class="form-panel" [formGroup]="createForm" (ngSubmit)="onSubmit()">
+      <mat-form-field appearance="outline">
+        <mat-label>Title</mat-label>
+        <input matInput id="demo-title" type="text" formControlName="title" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Description</mat-label>
+        <textarea matInput id="demo-description" formControlName="description"></textarea>
+      </mat-form-field>
 
-<form [formGroup]="bandForm" (ngSubmit)="onCreateBand()">
-  <label for="band-name">New band name</label>
-  <input id="band-name" type="text" formControlName="name" maxlength="60" />
-  <button
-    type="submit"
-    [disabled]="bandForm.invalid || !bandForm.controls.name.value.trim() || creatingBand()"
-  >
-    {{ creatingBand() ? 'Creating band…' : 'Create band' }}
-  </button>
-  <p role="status">{{ bandMessage() }}</p>
-</form>
-
-<form [formGroup]="createForm" (ngSubmit)="onSubmit()">
-    <label for="demo-title">Title</label>
-    <input id="demo-title" type="text" formControlName="title" />
-    <label for="demo-description">Description</label>
-    <textarea id="demo-description" formControlName="description"></textarea>
-    <label for="bandId">Band ID</label>
-    <select id="bandId" formControlName="bandId">
+      <label for="bandId">Band</label>
+      <select id="bandId" formControlName="bandId">
         <option value="">Select a band</option>
-        @for ((band of bands()); track band._id) {
-            <option [value]="band._id">{{ band.name }}</option>
-        } 
-    </select>
-    
-    <label for="audio">Mp3 File</label>
-    <input id="audio" type="file" accept=".mp3" (change)="onFileSelected($event)" />
-    
-    <button type="submit" [disabled]="creating()">Create</button>
-    <p role="status"> {{createMessage()}}</p>
-  </form>
+        @for (band of bands(); track band._id) {
+          <option [value]="band._id">{{ band.name }}</option>
+        }
+      </select>
+
+      <label for="audio">MP3 recording</label>
+      <input id="audio" type="file" accept=".mp3" (change)="onFileSelected($event)" />
+
+      <button type="submit" [disabled]="creating()">Create demo</button>
+      <p role="status">{{ createMessage() }}</p>
+    </form>
+
+    <form class="form-panel" [formGroup]="bandForm" (ngSubmit)="onCreateBand()">
+      <h2>Create a band</h2>
+      <mat-form-field appearance="outline">
+        <mat-label>New band name</mat-label>
+        <input matInput id="band-name" type="text" formControlName="name" maxlength="60" />
+      </mat-form-field>
+      <button
+        type="submit"
+        [disabled]="bandForm.invalid || !bandForm.controls.name.value.trim() || creatingBand()"
+      >
+        {{ creatingBand() ? 'Creating band…' : 'Create band' }}
+      </button>
+      <p role="status">{{ bandMessage() }}</p>
+    </form>
+  </div>
+</main>

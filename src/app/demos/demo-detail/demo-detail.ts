@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, computed } from '@angular/core';
 import { RouterLink, Router }from '@angular/router'
 import { DemoService } from '../../services/demo';
 import { ActivatedRoute } from '@angular/router';
 import { inject } from '@angular/core';
 import { Demo } from '../../models/demo';
 import { signal } from '@angular/core';
+import { AuthService } from '../../services/auth';
 import { DemoVersions } from '../demo-versions/demo-versions';
 
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -22,6 +23,11 @@ export class DemoDetail {
   router = inject(Router);
 
   demo = signal<Demo | null>(null);
+  private readonly auth = inject(AuthService);
+  protected readonly canEditDemo = computed(() => {
+    const account = this.auth.currentUser();
+    return account !== null && account.id === this.demo()?.userId;
+  });
 
   loading = signal<boolean>(true);
   errorMessage = signal<string | null>(null);

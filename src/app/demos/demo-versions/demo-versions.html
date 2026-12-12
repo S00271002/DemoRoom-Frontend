@@ -1,46 +1,61 @@
-<div class="demo-controls">
-  <ng-content />
+<h2 id="versions-heading">Recordings</h2>
 
-  <section class="card">
-    <h3>Upload a new version</h3>
-    <label>
-      MP3 recording
-      <input #audioInput type="file" accept=".mp3" [disabled]="uploading()" />
-    </label>
-    <label>
-      What changed?
-      <textarea #noteInput maxlength="2000" [disabled]="uploading()"></textarea>
-    </label>
-    <button type="button" (click)="uploadVersion(audioInput, noteInput)" [disabled]="uploading()">
-      {{ uploading() ? 'Uploading...' : 'Upload version' }}
-    </button>
-    @if (uploadError()) {
-      <p role="alert">{{ uploadError() }}</p>
+<div class="version-layout">
+  <section class="versions-list" aria-labelledby="versions-heading">
+    @if (loading()) {
+      <p role="status">Loading versions…</p>
+    } @else if (errorMessage()) {
+      <p role="alert">{{ errorMessage() }}</p>
+    } @else {
+      @for (version of newestFirst(); track version._id; let latest = $first) {
+        <article class="card version-card" [class.latest-version]="latest">
+          <div class="recording-header">
+            <h3>Version {{ version.versionNumber }}</h3>
+            @if (latest) {
+              <span class="muted version-label">Latest recording</span>
+            }
+          </div>
+          <p class="change-note">{{ version.changeNote }}</p>
+          <audio
+            controls
+            [attr.preload]="latest ? 'metadata' : 'none'"
+            [src]="versionService.getAudioUrl(demoId(), version.versionNumber)"
+            [attr.aria-label]="'Recording for version ' + version.versionNumber"
+          ></audio>
+          <details>
+            <summary>Comments</summary>
+            <app-comment-list [demoId]="demoId()" [versionNumber]="version.versionNumber" />
+          </details>
+        </article>
+      } @empty {
+        <p class="card">No recordings yet.</p>
+      }
     }
   </section>
-</div>
 
-<h2 id="versions-heading">Versions</h2>
-<section class="versions-list" aria-labelledby="versions-heading">
-  @if (loading()) {
-    <p>Loading versions...</p>
-  } @else if (errorMessage()) {
-    <p>{{ errorMessage() }}</p>
-  } @else {
-    @for (version of versions(); track version._id) {
-      <section class="card version-card">
-        <h3>Version {{ version.versionNumber }}</h3>
-        <p>{{ version.changeNote }}</p>
-        <audio
-          controls
-          preload="none"
-          [src]="versionService.getAudioUrl(demoId(), version.versionNumber)"
-          [attr.aria-label]="'Recording for version ' + version.versionNumber"
-        ></audio>
-        <app-comment-list [demoId]="demoId()" [versionNumber]="version.versionNumber" />
-      </section>
-    } @empty {
-      <p>No versions yet.</p>
+  <aside class="card demo-controls" aria-labelledby="demo-actions-heading">
+    <h2 id="demo-actions-heading">Demo actions</h2>
+    @if (isSignedIn()) {
+      <details class="upload-panel">
+        <summary>Upload a new version</summary>
+        <div class="upload-fields">
+          <label>
+            MP3 recording
+            <input #audioInput type="file" accept=".mp3" [disabled]="uploading()" />
+          </label>
+          <label>
+            What changed?
+            <textarea #noteInput maxlength="2000" [disabled]="uploading()"></textarea>
+          </label>
+          <button type="button" (click)="uploadVersion(audioInput, noteInput)" [disabled]="uploading()">
+            {{ uploading() ? 'Uploading…' : 'Upload version' }}
+          </button>
+          @if (uploadError()) {
+            <p role="alert">{{ uploadError() }}</p>
+          }
+        </div>
+      </details>
     }
-  }
-</section>
+    <ng-content />
+  </aside>
+</div>

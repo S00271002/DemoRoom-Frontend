@@ -1,4 +1,5 @@
-import { Component, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
+import { AuthService } from '../../services/auth';
 import { VersionService } from '../../services/version';
 import { CommentList } from '../comment-list/comment-list';
 import type { Version } from '../../models/version';
@@ -14,6 +15,8 @@ export class DemoVersions {
   protected readonly versionService = inject(VersionService);
 
   versions = signal<Version[]>([]);
+  protected readonly newestFirst = computed(() => [...this.versions()].reverse());
+  protected readonly isSignedIn = inject(AuthService).isAuthenticated;
   loading = signal(true);
   errorMessage = signal<string | null>(null);
 

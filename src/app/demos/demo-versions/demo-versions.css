@@ -1,12 +1,11 @@
-:host {
+.version-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  column-gap: clamp(2rem, 4vw, 3.5rem);
-  grid-template-areas:
-    ". heading"
-    "controls versions";
-  row-gap: 1rem;
+  gap: 1.25rem;
   align-items: start;
+}
+
+.version-layout:has(.demo-controls details) {
+  grid-template-columns: minmax(0, 2fr) minmax(15rem, 1fr);
 }
 
 .version-card {
@@ -14,36 +13,65 @@
   overflow-wrap: anywhere;
 }
 
-h3 {
-  margin: 0 0 0.5rem;
+.latest-version {
+  border-top: 3px solid var(--action);
 }
 
-.version-card p {
-  margin: 0 0 0.65rem;
-  white-space: pre-wrap;
+.recording-header {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
 }
 
-#versions-heading {
-  grid-area: heading;
+.recording-header h3 {
   margin: 0;
 }
 
-.versions-list {
-  grid-area: versions;
+.version-label {
+  font-size: 0.875rem;
 }
 
-.demo-controls {
-  grid-area: controls;
-  display: grid;
-  gap: 1.5rem;
+.change-note {
+  white-space: pre-wrap;
+}
+
+audio {
+  display: block;
+  width: 100%;
+  margin: 0.75rem 0 1rem;
+  border-radius: 0.5rem;
+}
+
+.version-card details {
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+}
+
+summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.demo-controls:not(:has(details)) {
+  display: none;
+}
+
+.demo-controls h2 {
+  font-size: 1.15rem;
+  margin-bottom: 0.25rem;
+}
+
+.upload-panel {
+  padding-block: 0.75rem;
+}
+
+.upload-fields {
+  margin-top: 1rem;
 }
 
 @media (max-width: 48rem) {
-  :host {
+  .version-layout:has(.demo-controls details) {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "controls"
-      "heading"
-      "versions";
   }
 }
