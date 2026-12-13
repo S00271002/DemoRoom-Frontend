@@ -74,18 +74,20 @@ export class DemoDetail {
       return; // Prevent multiple submissions
     }
 
-    this.saving.set(true);
-    this.saveMessage.set("Deleting...");
-
-    const demoId = this.demo()?._id; //finds demo by Id
-    if (!demoId) {
+    const demo = this.demo();
+    if (!demo?._id) {
       console.error('No demo ID available for deletion.');
-      this.saving.set(false);
       this.saveMessage.set('No demo ID available for deletion.');
       return;
     }
 
-    this.demoService.deleteDemo(demoId).subscribe({
+    if (!window.confirm(`Are you sure you want to delete "${demo.title}" and all its versions and comments? This cannot be undone.`)) {
+      return;
+    }
+
+    this.saving.set(true);
+    this.saveMessage.set('Deleting...');
+    this.demoService.deleteDemo(demo._id).subscribe({
       next: () => {
         this.saving.set(false);
         this.saveMessage.set('Demo deleted successfully.');
