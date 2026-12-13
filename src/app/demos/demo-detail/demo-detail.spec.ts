@@ -2,6 +2,7 @@ import { provideRouter, ActivatedRoute, convertToParamMap } from '@angular/route
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { DemoDetail } from './demo-detail';
+import { vi } from 'vitest';
 
 describe('DemoDetail', () => {
   let component: DemoDetail;
@@ -30,5 +31,29 @@ describe('DemoDetail', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    TestBed.inject(HttpTestingController).verify();
+  });
+
+  it('keeps the demo without sending a request when cancelled', () => {
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    component.deleteDemo();
+    expect(confirm).toHaveBeenCalledWith(expect.stringContaining('First take'));
+    expect(component.demo()?.title).toBe('First take');
+    expect(component.saving()).toBe(false);
+  });
+
+  it('deletes the demo after confirmation', () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    vi.spyOn(component.router, 'navigate').mockResolvedValue(true);
+    component.deleteDemo();
+    TestBed.inject(HttpTestingController)
+      .expectOne({ method: 'DELETE', url: 'http://localhost:3000/api/demos/abc' })
+      .flush(null, { status: 204, statusText: 'No Content' });
+    expect(component.demo()).toBeNull();
+    expect(component.router.navigate).toHaveBeenCalledWith(['/']);
   });
 });
