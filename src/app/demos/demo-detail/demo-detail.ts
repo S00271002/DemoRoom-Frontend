@@ -24,6 +24,7 @@ export class DemoDetail {
 
   demo = signal<Demo | null>(null);
   private readonly auth = inject(AuthService);
+  
   protected readonly canEditDemo = computed(() => {
     const account = this.auth.currentUser();
     return account !== null && account.id === this.demo()?.userId;
